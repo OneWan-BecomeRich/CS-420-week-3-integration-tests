@@ -50,6 +50,20 @@ This endpoint retrieves all pending and historical access requests for a specifi
   ]
   ```
 
+### 3. Delete Clinician Access Request
+This endpoint allows removal of a pending access request. This is typically used after a user has approved or denied a request, or when a clinician wants to withdraw their request.
+- **Endpoint**: `/clinicianAccessRequest`
+- **Method**: `DELETE`
+- **Headers**: `suresteps.session.token: <token>`
+- **Body**: 
+  ```json
+  {
+    "clinicianUsername": "physician1@stedi.com",
+    "customerEmail": "patient@example.com"
+  }
+  ```
+- **Response**: `"Access request deleted successfully."` with `200 OK`
+
 ## How to Run the Week 3 Tests
 
 Make sure your `.env` file is correctly set:
@@ -67,7 +81,7 @@ Then, run the tests:
 If you only want to run Week 3 tests:
 
 ```bash
-  vitest run __test__/week3.test.js
+  npx vitest run __test__/week3.test.js
 ```
 
 ---
