@@ -25,7 +25,7 @@ const createAndTrackRequest = async (clinicianUsername, customerEmail = testData
     const res = await fetch(`${API_URL}/clinicianAccessRequest`, {
         method: 'POST',
         headers: { 
-            'suresteps.session.token': token,
+            'suresteps-session-token': token,
             'Content-Type': 'application/json'
         },
         body: JSON.stringify(requestBody)
@@ -45,7 +45,7 @@ const deleteRequest = async (clinicianUsername, customerEmail = testData.email) 
     return await fetch(`${API_URL}/clinicianAccessRequest`, {
         method: 'DELETE',
         headers: { 
-            'suresteps.session.token': token,
+            'suresteps-session-token': token,
             'Content-Type': 'application/json'
         },
         body: JSON.stringify(requestBody)
@@ -84,7 +84,7 @@ describe('Clinician Access Request Endpoints', () => {
 
     it('should return all clinician access requests for a user', async () => {
         const res = await fetch(`${API_URL}/clinicianAccessRequests/${testData.email}`, {
-            headers: { 'suresteps.session.token': token }
+            headers: { 'suresteps-session-token': token }
         });
         
         expect(res.status).toBe(200);
@@ -131,7 +131,7 @@ describe('Clinician Access Request Endpoints', () => {
 
         // Verify the request is no longer in the list
         const getRes = await fetch(`${API_URL}/clinicianAccessRequests/${testData.email}`, {
-            headers: { 'suresteps.session.token': token }
+            headers: { 'suresteps-session-token': token }
         });
         
         expect(getRes.status).toBe(200);
@@ -174,7 +174,7 @@ describe('Clinician Access Request Endpoints', () => {
         const res = await fetch(`${API_URL}/clinicianAccessRequest`, {
             method: 'DELETE',
             headers: { 
-                'suresteps.session.token': token,
+                'suresteps-session-token': token,
                 'Content-Type': 'application/json'
             },
             body: JSON.stringify(invalidRequestBody)
@@ -192,7 +192,7 @@ describe('Clinician Access Request Endpoints', () => {
         const res = await fetch(`${API_URL}/clinicianAccessRequest`, {
             method: 'POST',
             headers: { 
-                'suresteps.session.token': token,
+                'suresteps-session-token': token,
                 'Content-Type': 'application/json'
             },
             body: JSON.stringify(invalidRequestBody)
@@ -229,7 +229,7 @@ describe('Clinician Access Request Endpoints', () => {
 
     it('should handle requests for non-existent users', async () => {
         const res = await fetch(`${API_URL}/clinicianAccessRequests/nonexistent@example.com`, {
-            headers: { 'suresteps.session.token': token }
+            headers: { 'suresteps-session-token': token }
         });
         
         // Should return empty array or 404, depending on implementation
